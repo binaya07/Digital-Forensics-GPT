@@ -1,0 +1,7 @@
+-> research papers - train to completion
+-> use chatgpt to generate dataset - 70/30 split ratio (validation accuracy?), prompt engineering, using gpt4 api
+-> use rag on top
+
+-> evaluation: 1) source attribution
+               2) certification
+               3) forensics use cases

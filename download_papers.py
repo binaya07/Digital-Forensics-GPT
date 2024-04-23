@@ -4,6 +4,11 @@ from bs4 import BeautifulSoup
 from fake_useragent import UserAgent
 import os
 import csv
+from curl_cffi import requests as curl_req
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
+import time
 
 def download_pdf_content(url):
   """Downloads the content of a PDF from a URL
@@ -12,7 +17,7 @@ def download_pdf_content(url):
   Returns:
       bytes: The PDF content in bytes (if successful), otherwise None
   """
-  response = requests.get(url, stream=False)
+  response = curl_req.get(url, impersonate="chrome110")
   # Check for successful response
   if response:
     # Ensure the content type is PDF
@@ -26,6 +31,24 @@ def download_pdf_content(url):
     print(f"URL: {url} - Download failed (status code: {response.status_code})")
   return None
 
+def get_doi_url(title):
+  browser = webdriver.Firefox()
+  browser.get('https://sci-hub.hkvisa.net/')
+  elem = browser.find_element(By.NAME, 'request')  # Find the search box
+  elem.send_keys(title + Keys.RETURN)
+  time.sleep(5)
+  doi_url = browser.current_url
+  browser.quit()
+  return doi_url
+
+def download_from_sd(url):
+  browser = webdriver.Firefox()
+  browser.get(url)
+  # elem.send_keys(title + Keys.RETURN)
+  time.sleep(5)
+  # doi_url = browser.current_url
+  # browser.quit()
+  # return doi_url
 
 def save_pdf_content(pdf_content, name, max_filename_length=230):
   if pdf_content:
@@ -33,7 +56,7 @@ def save_pdf_content(pdf_content, name, max_filename_length=230):
     if len(name) > max_filename_length:
       name = name[:max_filename_length] 
     name = name + '.pdf'
-    path = os.path.join('data/papers', name) 
+    path = os.path.join('data/', name) 
     with open(path, "wb") as f:
       f.write(pdf_content)
     return True
@@ -59,8 +82,8 @@ def process_csv(csv_file, failed_titles_file):
       csv_file (str): Path to the CSV file
   """  
   # Open CSV file
-  data = pd.read_csv(csv_file)
-  start = 498
+  data = pd.read_excel(csv_file)
+  start = 0
   data =data[start:]
   for index, row in data.iterrows():    
     print("=================")
@@ -71,17 +94,26 @@ def process_csv(csv_file, failed_titles_file):
     # if full_text_url and full_text_url != 'nan' and 'arxiv.org' in full_text_url:
     #   full_text_url += '.pdf'
     # Check if full text URL is ScienceDirect
-    if full_text_url and full_text_url != 'nan' and 'scholar.google.com' in full_text_url:
-      pdf_content = None
-    elif full_text_url and full_text_url != 'nan' and 'sciencedirect.com' not in full_text_url and 'researchgate.net' not in full_text_url:
-      # Download PDF content directly
-      pdf_content = download_pdf_content(full_text_url)
-    else:
-      # Handle ScienceDirect URL (using Sci-Hub)
-      scihub_url = f"https://sci-hub.ru/{full_text_url}"
-      pdf_source = scihub_parser(scihub_url)
-      if pdf_source: 
-        pdf_content = download_pdf_content(f"https://sci-hub.ru{pdf_source}")
+
+    if full_text_url and full_text_url != 'nan' and 'sciencedirect.com' in full_text_url:
+      # pdf_content = download_pdf_content_from_sd(full_text_url)
+      pdf_content = download_from_sd(full_text_url)
+
+    # doi_url = get_doi_url(title)
+    # if full_text_url and full_text_url != 'nan' and 'scholar.google.com' in full_text_url:
+    #   pdf_content = None
+    # elif full_text_url and full_text_url != 'nan' and 'sciencedirect.com' not in full_text_url and 'researchgate.net' not in full_text_url:
+    #   # Download PDF content directly
+    #   pdf_content = download_pdf_content(full_text_url)
+    # else:
+    #   # Handle ScienceDirect URL (using Sci-Hub)
+    #   scihub_url = f"https://sci-hub.hkvisa.net/{full_text_url}"
+    # if doi_url:
+    #   pdf_source = scihub_parser(doi_url)
+    #   if pdf_source: 
+    #     if "http" not in pdf_source:
+    #       pdf_source = "https:" + pdf_source
+    #     pdf_content = download_pdf_content(pdf_source)
     
     is_saved = save_pdf_content(pdf_content, title)
     if not is_saved:
@@ -89,4 +121,6 @@ def process_csv(csv_file, failed_titles_file):
         writer = csv.writer(f)
         writer.writerow([title, full_text_url])
 
-process_csv('data/research_papers_urls/PoPCites di 2016 - 2021.csv', 'failed_titles.csv')
+# process_csv('list of papers.xlsx', 'failed_titles_2.csv')
+# download_pdf_content_from_sd("https://www.sciencedirect.com/science/article/pii/S2666281721002432")
+download_from_sd('https://chat.openai.com/')

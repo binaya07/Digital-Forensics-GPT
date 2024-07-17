@@ -32,9 +32,6 @@ def update_checkpoint(checkpoint_path, filename):
         file.write(filename)
  
 def process_pdfs_in_directory(directory_path, checkpoint_path='checkpoint.txt'):
-    browser = webdriver.Firefox()
-    browser.get('https://chat.openai.com/')
-
     files = [f for f in os.listdir(directory_path) if f.endswith(".pdf")]
     files.sort()  # Sort files in ascending order
     

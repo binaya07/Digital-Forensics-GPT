@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}ForensicLLM Survey{% endblock %}
+
+{% block content %}
+    <h1 class="text-center mb-4">Welcome to the ForensicLLM Survey</h1>
+    
+    <div class="mb-4">
+        <h3>Thank You for Participating</h3>
+        <p>We greatly appreciate your time and effort in participating in this survey. Your insights will be valuable in assessing and improving ForensicLLM.</p>
+    </div>
+
+    <div class="mb-4">
+        <h3>About ForensicLLM</h3>
+        <p>ForensicLLM is a specialized Language Model (LLM) designed for digital forensics. Key features include:</p>
+        <ul>
+            <li>Built on top of the LLama-3-8B model by Meta AI</li>
+            <li>Fine-tuned on a corpus of digital forensic research papers using Retreival Augmented Fine Tuning (RAFT) approach</li>
+            <li>Training data sourced from the FSI: Digital Investigation journal</li>
+        </ul>
+    </div>
+
+    <div class="mb-4">
+        <h3>Survey Overview</h3>
+        <p>In this survey, you will:</p>
+        <ol>
+            <li>Ask questions to ForensicLLM</li>
+            <li>Review the answers provided by the model</li>
+            <li>Evaluate responses based on:
+                <ul>
+                    <li>Usefulness</li>
+                    <li>Correctness</li>
+                    <li>Relevancy</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+
+    <div class="text-center">
+        <a href="{{ url_for('register_form') }}" class="btn btn-primary btn-lg">Start Survey</a>
+    </div>
+{% endblock %}

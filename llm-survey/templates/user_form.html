@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}User Info{% endblock %}
+
+{% block content %}
+    <h4 class="mb-4 text-center">Please fill out this form before moving on to the fun part.</h4>
+    <form id="userForm" action="{{ url_for('create_or_update_user') }}" method="POST">
+        <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" class="form-control" id="name" name="name" required>
+        </div>
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" name="email" required>
+        </div>
+        <div class="mb-3">
+            <label for="education" class="form-label">Education</label>
+            <input type="text" class="form-control" id="education" name="education" required>
+        </div>
+        <div class="mb-3">
+            <label for="prof_title" class="form-label">Professional Title</label>
+            <input type="text" class="form-control" id="prof_title" name="prof_title" required>
+        </div>
+        <div class="mb-3">
+            <label for="experience" class="form-label">Years of Experience</label>
+            <input type="number" class="form-control" id="experience" name="experience" required min="0">
+        </div>
+        <div class="mb-3">
+            <label for="df_experience" class="form-label">Digital Forensics Experience</label>
+            <select class="form-select" id="df_experience" name="df_experience" required>
+                <option value="">Select an option</option>
+                <option value="None">None</option>
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+                <option value="Expert">Expert</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="llm_familiarity" class="form-label">LLM Familiarity</label>
+            <select class="form-select" id="llm_familiarity" name="llm_familiarity" required>
+                <option value="">Select an option</option>
+                <option value="Not familiar">Not familiar</option>
+                <option value="Somewhat familiar">Somewhat familiar</option>
+                <option value="Familiar">Familiar</option>
+                <option value="Very familiar">Very familiar</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="use_llm_in_work" class="form-label">Use LLM in Work</label>
+            <select class="form-select" id="use_llm_in_work" name="use_llm_in_work" required>
+                <option value="">Select an option</option>
+                <option value="Never">Never</option>
+                <option value="Rarely">Rarely</option>
+                <option value="Sometimes">Sometimes</option>
+                <option value="Often">Often</option>
+                <option value="Always">Always</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Submit</button>
+    </form>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Survey{% endblock %}
+
+{% block content %}
+    <h2 class="mb-4">Survey</h2>
+    <form method="POST">
+        <div class="mb-3">
+            <label for="user_prompt" class="form-label">Enter your prompt for the LLM models:</label>
+            <textarea class="form-control" id="user_prompt" name="user_prompt" rows="3" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+{% endblock %}

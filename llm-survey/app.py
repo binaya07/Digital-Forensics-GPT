@@ -1,5 +1,6 @@
-from flask import Flask, flash, jsonify, redirect, render_template, request, url_for
+from flask import Flask, flash, jsonify, redirect, render_template, request, url_for, session
 from flask_sqlalchemy import SQLAlchemy
+import random
 
 # app setup
 app = Flask(__name__)
@@ -42,9 +43,19 @@ class LLMResponse(db.Model):
     id = db.Column(db.Integer, primary_key = True)
     survey_id = db.Column(db.Integer, db.ForeignKey('surveys.id'), nullable=False)
     llm_response = db.Column(db.Text, nullable=False)
+    llm_type = db.Column(db.String)
     usefulness = db.Column(db.String, nullable=False)
     relevance = db.Column(db.Text, nullable=False)
     correctness = db.Column(db.String, nullable=False)
+
+def mock_llm_response(prompt):
+    """Mock function to simulate LLM responses"""
+    responses = [
+        f"This is the first model's response to: {prompt}",
+        f"Here's what the second model thinks about: {prompt}",
+        f"The third model's take on: {prompt}"
+    ]
+    return responses
 
 # routes
 @app.route('/')
@@ -82,10 +93,61 @@ def create_or_update_user():
         flash(f"An error occurred: {str(e)}", "error")
         return redirect(url_for('register_form'))
 
-@app.route('/survey/<int:user_id>')
+@app.route('/survey/<int:user_id>', methods=['GET', 'POST'])
 def survey_page(user_id):
-    # Implement your survey page logic here
-    return f"Survey page for user {user_id}"  # Placeholder return
+    if request.method == 'POST':
+        user_prompt = request.form['user_prompt']
+        # Create a new Survey entry
+        new_survey = Survey(
+            user_id=user_id,
+            scenario="Open question",
+            user_prompt=user_prompt
+        )
+        db.session.add(new_survey)
+        db.session.commit()
+        # Get LLM responses
+        llm_responses = mock_llm_response(user_prompt)
+        # Shuffle responses
+        random.shuffle(llm_responses)
+        # Store in session for the next step
+        session['survey_id'] = new_survey.id
+        session['llm_responses'] = llm_responses
+        
+        return redirect(url_for('rate_responses', survey_id=new_survey.id))
+    
+    return render_template('survey.html', user_id=user_id)
+
+@app.route('/rate_responses/<int:survey_id>', methods=['GET', 'POST'])
+def rate_responses(survey_id):
+    survey = Survey.query.get_or_404(survey_id)
+    
+    if request.method == 'POST':
+        # Process ratings and save to database
+        for i in range(3):
+            response = session['llm_responses'][i]
+            usefulness = request.form[f'usefulness_{i}']
+            correctness = request.form[f'correctness_{i}']
+            relevance = request.form[f'relevance_{i}']
+            
+            llm_response = LLMResponse(
+                survey_id=survey_id,
+                llm_response=response,
+                usefulness=usefulness,
+                relevance=relevance,
+                correctness=correctness
+            )
+            db.session.add(llm_response)
+        
+        db.session.commit()
+        flash("Thank you for your ratings!", "success")
+        return redirect(url_for('survey_page', user_id=survey.user_id))
+    
+    llm_responses = session.get('llm_responses')
+    
+    if not llm_responses:
+        return redirect(url_for('survey_page', user_id=survey.user_id))
+    
+    return render_template('rate_responses.html', survey=survey, llm_responses=llm_responses)
 
 if __name__ == "__main__":
     with app.app_context():

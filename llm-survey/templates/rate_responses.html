@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Rate Responses{% endblock %}
+
+{% block content %}
+    <h2 class="mb-4">Rate LLM Responses</h2>
+    <p><strong>Your prompt:</strong> {{ survey.user_prompt }}</p>
+    
+    <form method="POST">
+        {% for i in range(3) %}
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Response {{ i+1 }}</h5>
+                    <p class="card-text">{{ llm_responses[i] }}</p>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Usefulness:</label>
+                        <div>
+                            {% for value in ["Not useful", "Somewhat useful", "Useful", "Very useful"] %}
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="usefulness_{{ i }}" id="usefulness_{{ i }}_{{ loop.index }}" value="{{ value }}" required>
+                                    <label class="form-check-label" for="usefulness_{{ i }}_{{ loop.index }}">{{ value }}</label>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Correctness:</label>
+                        <div>
+                            {% for value in ["Incorrect", "Partially correct", "Mostly correct", "Completely correct"] %}
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="correctness_{{ i }}" id="correctness_{{ i }}_{{ loop.index }}" value="{{ value }}" required>
+                                    <label class="form-check-label" for="correctness_{{ i }}_{{ loop.index }}">{{ value }}</label>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Relevance:</label>
+                        <div>
+                            {% for value in ["Not relevant", "Somewhat relevant", "Relevant", "Very relevant"] %}
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="relevance_{{ i }}" id="relevance_{{ i }}_{{ loop.index }}" value="{{ value }}" required>
+                                    <label class="form-check-label" for="relevance_{{ i }}_{{ loop.index }}">{{ value }}</label>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+        
+        <button type="submit" class="btn btn-primary">Submit Ratings</button>
+    </form>
+{% endblock %}

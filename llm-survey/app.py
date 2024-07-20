@@ -18,12 +18,13 @@ db = SQLAlchemy(app)
 class User(db.Model):
     __tablename__ = "users"
     id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String, nullable=False)
-    email = db.Column(db.String, unique=True, nullable=False)
+    race = db.Column(db.String, nullable=False)
+    gender = db.Column(db.String, nullable=False)
+    age = db.Column(db.String, nullable=False)
     education = db.Column(db.String, nullable=False)
-    prof_title = db.Column(db.String, nullable=False)
-    experience = db.Column(db.Integer, nullable=False)
-    df_experience = db.Column(db.String, nullable=False)
+    employment_category = db.Column(db.String, nullable=False)
+    occupation = db.Column(db.String, nullable=False)
+    df_experience_time = db.Column(db.String, nullable=False)
     llm_familiarity = db.Column(db.String, nullable=False)
     use_llm_in_work = db.Column(db.String, nullable=False)
 
@@ -58,35 +59,21 @@ def register_form():
 def create_or_update_user():
     try:
         data = request.form
-        # check if user with this email already exists
-        existing_user = User.query.filter_by(email=data['email'].strip()).first()
-
-        if existing_user:
-            # update existing user
-            existing_user.name = data['name'].strip()
-            existing_user.education = data['education'].strip()
-            existing_user.prof_title = data['prof_title'].strip()
-            existing_user.experience = data['experience'].strip()
-            existing_user.df_experience = data['df_experience'].strip()
-            existing_user.llm_familiarity = data['llm_familiarity'].strip()
-            existing_user.use_llm_in_work = data['use_llm_in_work'].strip()
-            db.session.commit()
-            user_id = existing_user.id
-        else:
-            # create new user
-            new_user = User(
-                name=data['name'].strip(),
-                email=data['email'].strip(),
-                education=data['education'].strip(),
-                prof_title=data['prof_title'].strip(),
-                experience=data['experience'].strip(),
-                df_experience=data['df_experience'].strip(),
-                llm_familiarity=data['llm_familiarity'].strip(),
-                use_llm_in_work=data['use_llm_in_work'].strip()
-            )
-            db.session.add(new_user)
-            db.session.commit()
-            user_id = new_user.id
+        
+        new_user = User(
+            race = data['race'].strip(),
+            gender = data['gender'].strip(),
+            age = data['age'].strip(),
+            education = data['education'].strip(),
+            employment_category = data['employment_category'].strip(),
+            occupation = data['occupation'].strip(),
+            df_experience_time = data['df_experience_time'].strip(),               
+            llm_familiarity=data['llm_familiarity'].strip(),
+            use_llm_in_work=data['use_llm_in_work'].strip()
+        )
+        db.session.add(new_user)
+        db.session.commit()
+        user_id = new_user.id
         
         return redirect(url_for('survey_page', user_id=user_id))
     

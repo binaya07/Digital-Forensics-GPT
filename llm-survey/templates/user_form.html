@@ -5,58 +5,258 @@
 {% block content %}
     <h4 class="mb-4 text-center">Please fill out this form before moving on to the fun part.</h4>
     <form id="userForm" action="{{ url_for('create_or_update_user') }}" method="POST">
+
         <div class="mb-3">
-            <label for="name" class="form-label">Name</label>
-            <input type="text" class="form-control" id="name" name="name" required>
+            <label class="form-label">Race</label>
+            <div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="race" id="race_white" value="White" required>
+                    <label class="form-check-label" for="race_white">White</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="race" id="race_black" value="Black or African American">
+                    <label class="form-check-label" for="race_black">Black or African American</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="race" id="race_asian" value="Asian">
+                    <label class="form-check-label" for="race_asian">Asian</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="race" id="race_hispanic" value="Hispanic or Latino">
+                    <label class="form-check-label" for="race_hispanic">Hispanic or Latino</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="race" id="race_native_american" value="Native American or Alaska Native">
+                    <label class="form-check-label" for="race_native_american">Native American or Alaska Native</label>
+                </div>
+                <!-- <div class="form-check">
+                    <input class="form-check-input" type="radio" name="race" id="race_pacific_islander" value="Native Hawaiian or Other Pacific Islander">
+                    <label class="form-check-label" for="race_pacific_islander">Native Hawaiian or Other Pacific Islander</label>
+                </div> -->
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="race" id="race_prefer_not_to_disclose" value="Prefer not to disclose">
+                    <label class="form-check-label" for="race_prefer_not_to_disclose">Prefer not to disclose</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="race" id="race_other" value="Other">
+                    <label class="form-check-label" for="race_other">Other</label>
+                </div>
+            </div>
         </div>
+
         <div class="mb-3">
-            <label for="email" class="form-label">Email</label>
-            <input type="email" class="form-control" id="email" name="email" required>
+            <label class="form-label">Gender</label>
+            <div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="gender" id="gender_male" value="Male" required>
+                    <label class="form-check-label" for="gender_male">Male</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="gender" id="gender_female" value="Female">
+                    <label class="form-check-label" for="gender_female">Female</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="gender" id="gender_nonbinary" value="Nonbinary">
+                    <label class="form-check-label" for="gender_nonbinary">Nonbinary</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="gender" id="gender_other" value="Other">
+                    <label class="form-check-label" for="gender_other">Other</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="gender" id="gender_prefer_not_disclose" value="Prefer not to disclose">
+                    <label class="form-check-label" for="gender_prefer_not_disclose">Prefer not to disclose</label>
+                </div>
+            </div>
         </div>
+
         <div class="mb-3">
-            <label for="education" class="form-label">Education</label>
-            <input type="text" class="form-control" id="education" name="education" required>
+            <label class="form-label">Age</label>
+            <div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="age" id="age_21_34" value="21-34" required>
+                    <label class="form-check-label" for="age_21_34">21-34</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="age" id="age_35_44" value="35-44">
+                    <label class="form-check-label" for="age_35_44">35-44</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="age" id="age_45_54" value="45-54">
+                    <label class="form-check-label" for="age_45_54">45-54</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="age" id="age_55_64" value="55-64">
+                    <label class="form-check-label" for="age_55_64">55-64</label>
+                </div>
+            </div>
         </div>
+
         <div class="mb-3">
-            <label for="prof_title" class="form-label">Professional Title</label>
-            <input type="text" class="form-control" id="prof_title" name="prof_title" required>
+            <label class="form-label">Level of Education</label>
+            <div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="education" id="edu_high_school" value="High school diploma or equivalent" required>
+                    <label class="form-check-label" for="edu_high_school">High school diploma or equivalent</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="education" id="edu_some_college" value="Some college">
+                    <label class="form-check-label" for="edu_some_college">Some college</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="education" id="edu_associate" value="Associate's degree">
+                    <label class="form-check-label" for="edu_associate">Associate's degree</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="education" id="edu_bachelor" value="Bachelor's degree">
+                    <label class="form-check-label" for="edu_bachelor">Bachelor's degree</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="education" id="edu_master" value="Master's degree">
+                    <label class="form-check-label" for="edu_master">Master's degree</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="education" id="edu_doctorate" value="Doctorate">
+                    <label class="form-check-label" for="edu_doctorate">Doctorate</label>
+                </div>
+            </div>
         </div>
+
+        
         <div class="mb-3">
-            <label for="experience" class="form-label">Years of Experience</label>
-            <input type="number" class="form-control" id="experience" name="experience" required min="0">
+            <label class="form-label">Employment Category</label>
+            <div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="employment_category" id="emp_federal" value="Federal government employee" required>
+                    <label class="form-check-label" for="emp_federal">Federal government employee</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="employment_category" id="emp_state" value="State government employee">
+                    <label class="form-check-label" for="emp_state">State government employee</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="employment_category" id="emp_local" value="Local government employee">
+                    <label class="form-check-label" for="emp_local">Local government employee (city, county, etc.)</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="employment_category" id="emp_private_profit" value="Private, for profit">
+                    <label class="form-check-label" for="emp_private_profit">Private, for profit</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="employment_category" id="emp_private_nonprofit" value="Private, non-profit">
+                    <label class="form-check-label" for="emp_private_nonprofit">Private, non-profit</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="employment_category" id="emp_contractor" value="Contractor">
+                    <label class="form-check-label" for="emp_contractor">Contractor</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="employment_category" id="emp_other" value="Other">
+                    <label class="form-check-label" for="emp_other">Other</label>
+                </div>
+            </div>
         </div>
+
         <div class="mb-3">
-            <label for="df_experience" class="form-label">Digital Forensics Experience</label>
-            <select class="form-select" id="df_experience" name="df_experience" required>
-                <option value="">Select an option</option>
-                <option value="None">None</option>
-                <option value="Beginner">Beginner</option>
-                <option value="Intermediate">Intermediate</option>
-                <option value="Advanced">Advanced</option>
-                <option value="Expert">Expert</option>
-            </select>
+            <label class="form-label">Occupation</label>
+            <div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="occupation" id="occ_examiner" value="Digital Forensic Examiner" required>
+                    <label class="form-check-label" for="occ_examiner">Digital Forensic Examiner</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="occupation" id="occ_investigator" value="Investigator">
+                    <label class="form-check-label" for="occ_investigator">Investigator</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="occupation" id="occ_prosecutor" value="Prosecutor">
+                    <label class="form-check-label" for="occ_prosecutor">Prosecutor</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="occupation" id="occ_researcher" value="Researcher">
+                    <label class="form-check-label" for="occ_researcher">Researcher</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="occupation" id="occ_other" value="Other">
+                    <label class="form-check-label" for="occ_other">Other</label>
+                </div>
+            </div>
         </div>
+
         <div class="mb-3">
-            <label for="llm_familiarity" class="form-label">LLM Familiarity</label>
-            <select class="form-select" id="llm_familiarity" name="llm_familiarity" required>
-                <option value="">Select an option</option>
-                <option value="Not familiar">Not familiar</option>
-                <option value="Somewhat familiar">Somewhat familiar</option>
-                <option value="Familiar">Familiar</option>
-                <option value="Very familiar">Very familiar</option>
-            </select>
+            <label class="form-label">Time of experience working on DF cases</label>
+            <div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="df_experience_time" id="df_exp_less_than_one" value="Less than one year" required>
+                    <label class="form-check-label" for="df_exp_less_than_one">Less than one year</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="df_experience_time" id="df_exp_1_2" value="1–2 years">
+                    <label class="form-check-label" for="df_exp_1_2">1–2 years</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="df_experience_time" id="df_exp_3_4" value="3–4 years">
+                    <label class="form-check-label" for="df_exp_3_4">3–4 years</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="df_experience_time" id="df_exp_5_6" value="5–6 years">
+                    <label class="form-check-label" for="df_exp_5_6">5–6 years</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="df_experience_time" id="df_exp_more_than_6" value="More than 6 years">
+                    <label class="form-check-label" for="df_exp_more_than_6">More than 6 years</label>
+                </div>
+            </div>
         </div>
+
         <div class="mb-3">
-            <label for="use_llm_in_work" class="form-label">Use LLM in Work</label>
-            <select class="form-select" id="use_llm_in_work" name="use_llm_in_work" required>
-                <option value="">Select an option</option>
-                <option value="Never">Never</option>
-                <option value="Rarely">Rarely</option>
-                <option value="Sometimes">Sometimes</option>
-                <option value="Often">Often</option>
-                <option value="Always">Always</option>
-            </select>
+            <label class="form-label">LLM Familiarity</label>
+            <div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="llm_familiarity" id="llm_not_familiar" value="Not familiar" required>
+                    <label class="form-check-label" for="llm_not_familiar">Not familiar</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="llm_familiarity" id="llm_somewhat_familiar" value="Somewhat familiar">
+                    <label class="form-check-label" for="llm_somewhat_familiar">Somewhat familiar</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="llm_familiarity" id="llm_familiar" value="Familiar">
+                    <label class="form-check-label" for="llm_familiar">Familiar</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="llm_familiarity" id="llm_very_familiar" value="Very familiar">
+                    <label class="form-check-label" for="llm_very_familiar">Very familiar</label>
+                </div>
+            </div>
         </div>
+        
+        <div class="mb-3">
+            <label class="form-label">Use LLM in Work</label>
+            <div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="use_llm_in_work" id="use_llm_never" value="Never" required>
+                    <label class="form-check-label" for="use_llm_never">Never</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="use_llm_in_work" id="use_llm_rarely" value="Rarely">
+                    <label class="form-check-label" for="use_llm_rarely">Rarely</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="use_llm_in_work" id="use_llm_sometimes" value="Sometimes">
+                    <label class="form-check-label" for="use_llm_sometimes">Sometimes</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="use_llm_in_work" id="use_llm_often" value="Often">
+                    <label class="form-check-label" for="use_llm_often">Often</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="use_llm_in_work" id="use_llm_always" value="Always">
+                    <label class="form-check-label" for="use_llm_always">Always</label>
+                </div>
+            </div>
+        </div>
+        
         <button type="submit" class="btn btn-primary w-100">Submit</button>
     </form>
 {% endblock %}

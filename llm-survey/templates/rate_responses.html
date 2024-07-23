@@ -4,7 +4,7 @@
 
 {% block content %}
     <h2 class="mb-4">Rate LLM Responses</h2>
-    <p><strong>Your prompt:</strong> {{ survey.user_prompt }}</p>
+    <p><strong>Your prompt:</strong> {{ user_prompt }}</p>
     
     <form method="POST">
         {% for i in range(3) %}

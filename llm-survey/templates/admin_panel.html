@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="mb-4">Admin Panel</h2>
+<a href="{{ url_for('admin_logout') }}" class="btn btn-danger mb-3">Logout</a>
+
+<form method="POST" class="mb-4">
+    <div class="mb-3">
+        <label for="query" class="form-label">SQL Query:</label>
+        <textarea class="form-control" id="query" name="query" rows="4" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Execute Query</button>
+</form>
+
+{% if results %}
+    <h3 class="mb-3">Query Results:</h3>
+    <div class="table-responsive">
+        <div style="max-width: 100%; overflow-x: auto;">
+            {{ results|safe }}
+        </div>
+    </div>
+{% endif %}
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .table-responsive {
+        max-height: 500px;
+        overflow-y: auto;
+    }
+    .table {
+        width: auto;
+        max-width: none;
+    }
+</style>
+{% endblock %}

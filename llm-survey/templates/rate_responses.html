@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Rate Responses{% endblock %}
+{% block title %}ForensicLLM Survey{% endblock %}
 
 {% block content %}
     <h2 class="mb-4">Rate LLM Responses</h2>
@@ -10,13 +10,13 @@
         {% for i in range(3) %}
             <div class="card mb-4">
                 <div class="card-body">
-                    <h5 class="card-title">Response {{ i+1 }}</h5>
+                    <h5 class="card-title text-primary">Response {{ i+1 }}</h5>
                     <p class="card-text">{{ llm_responses[i] }}</p>
                     
                     <div class="mb-3">
-                        <label class="form-label">Usefulness:</label>
+                        <label class="form-label">1. The above response was <b>useful</b>.</label>
                         <div>
-                            {% for value in ["Not useful", "Somewhat useful", "Useful", "Very useful"] %}
+                            {% for value in ["Strongly Disagree", "Disagree", "Neutral", "Agree", "Strongly Agree"] %}
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="usefulness_{{ i }}" id="usefulness_{{ i }}_{{ loop.index }}" value="{{ value }}" required>
                                     <label class="form-check-label" for="usefulness_{{ i }}_{{ loop.index }}">{{ value }}</label>
@@ -26,9 +26,9 @@
                     </div>
                     
                     <div class="mb-3">
-                        <label class="form-label">Correctness:</label>
+                        <label class="form-label">2. The above response was <b>correct</b>.</label>
                         <div>
-                            {% for value in ["Incorrect", "Partially correct", "Mostly correct", "Completely correct"] %}
+                            {% for value in ["Strongly Disagree", "Disagree", "Neutral", "Agree", "Strongly Agree"] %}
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="correctness_{{ i }}" id="correctness_{{ i }}_{{ loop.index }}" value="{{ value }}" required>
                                     <label class="form-check-label" for="correctness_{{ i }}_{{ loop.index }}">{{ value }}</label>
@@ -38,9 +38,9 @@
                     </div>
                     
                     <div class="mb-3">
-                        <label class="form-label">Relevance:</label>
+                        <label class="form-label">3. The above response was <b>relevant</b>.</label>
                         <div>
-                            {% for value in ["Not relevant", "Somewhat relevant", "Relevant", "Very relevant"] %}
+                            {% for value in ["Strongly Disagree", "Disagree", "Neutral", "Agree", "Strongly Agree"] %}
                                 <div class="form-check form-check-inline">
                                     <input class="form-check-input" type="radio" name="relevance_{{ i }}" id="relevance_{{ i }}_{{ loop.index }}" value="{{ value }}" required>
                                     <label class="form-check-label" for="relevance_{{ i }}_{{ loop.index }}">{{ value }}</label>

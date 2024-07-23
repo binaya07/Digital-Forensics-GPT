@@ -1,6 +1,7 @@
-from flask import Flask, flash, jsonify, redirect, render_template, request, url_for, session
+from flask import Flask, flash, redirect, render_template, request, url_for, session
 from flask_sqlalchemy import SQLAlchemy
 import random
+import secrets
 
 # app setup
 app = Flask(__name__)
@@ -37,6 +38,7 @@ class Survey(db.Model):
     user_prompt = db.Column(db.Text, nullable=False)
     comment = db.Column(db.Text)
     best_response = db.Column(db.String)
+    token = db.Column(db.String(64), unique=True, nullable=False)
 
 class LLMResponse(db.Model):
     __tablename__ = "llm_responses"
@@ -57,6 +59,18 @@ def mock_llm_response(prompt):
     ]
     return responses
 
+def generate_unique_token():
+    while True:
+        token = secrets.token_urlsafe(32)
+        if not Survey.query.filter_by(token=token).first():
+            return token
+
+def check_user_session():
+    user_id = session.get('user_id')
+    if not user_id:
+        # flash("Please fill ou", "error")
+        return redirect(url_for('register_form'))
+
 # routes
 @app.route('/')
 def welcome():
@@ -71,9 +85,13 @@ def create_or_update_user():
     try:
         data = request.form
         
+        gender_input = data['gender'].strip()
+        if gender_input == 'Prefer to self-describe':
+            gender_input = data.get('gender_self_describe', '').strip()
+
         new_user = User(
             race = data['race'].strip(),
-            gender = data['gender'].strip(),
+            gender = gender_input,
             age = data['age'].strip(),
             education = data['education'].strip(),
             employment_category = data['employment_category'].strip(),
@@ -86,22 +104,26 @@ def create_or_update_user():
         db.session.commit()
         user_id = new_user.id
         
-        return redirect(url_for('survey_page', user_id=user_id))
+        session['user_id'] = user_id
+
+        return redirect(url_for('survey_page'))
     
     except Exception as e:
         db.session.rollback()
         flash(f"An error occurred: {str(e)}", "error")
         return redirect(url_for('register_form'))
 
-@app.route('/survey/<int:user_id>', methods=['GET', 'POST'])
-def survey_page(user_id):
+@app.route('/survey', methods=['GET', 'POST'])
+def survey_page():
+    check_user_session()
     if request.method == 'POST':
         user_prompt = request.form['user_prompt']
         # Create a new Survey entry
         new_survey = Survey(
-            user_id=user_id,
+            user_id=session.get('user_id'),
             scenario="Open question",
-            user_prompt=user_prompt
+            user_prompt=user_prompt,
+            token=generate_unique_token() 
         )
         db.session.add(new_survey)
         db.session.commit()
@@ -110,16 +132,20 @@ def survey_page(user_id):
         # Shuffle responses
         random.shuffle(llm_responses)
         # Store in session for the next step
-        session['survey_id'] = new_survey.id
         session['llm_responses'] = llm_responses
         
-        return redirect(url_for('rate_responses', survey_id=new_survey.id))
+        return redirect(url_for('rate_responses', token=new_survey.token))
     
-    return render_template('survey.html', user_id=user_id)
+    return render_template('survey.html')
 
-@app.route('/rate_responses/<int:survey_id>', methods=['GET', 'POST'])
-def rate_responses(survey_id):
-    survey = Survey.query.get_or_404(survey_id)
+@app.route('/rate_responses/<token>', methods=['GET', 'POST'])
+def rate_responses(token):
+    survey = Survey.query.filter_by(token=token).first_or_404()
+    check_user_session()
+    # Check if the current user is authorized to access this survey
+    if survey.user_id != session.get('user_id'):
+        # flash("You are not authorized to access this survey", "error")
+        return redirect(url_for('survey_page'))
     
     if request.method == 'POST':
         # Process ratings and save to database
@@ -130,8 +156,9 @@ def rate_responses(survey_id):
             relevance = request.form[f'relevance_{i}']
             
             llm_response = LLMResponse(
-                survey_id=survey_id,
+                survey_id=survey.id,
                 llm_response=response,
+                llm_type='RAFT',
                 usefulness=usefulness,
                 relevance=relevance,
                 correctness=correctness
@@ -140,12 +167,12 @@ def rate_responses(survey_id):
         
         db.session.commit()
         flash("Thank you for your ratings!", "success")
-        return redirect(url_for('survey_page', user_id=survey.user_id))
+        return redirect(url_for('survey_page'))
     
     llm_responses = session.get('llm_responses')
     
     if not llm_responses:
-        return redirect(url_for('survey_page', user_id=survey.user_id))
+        return redirect(url_for('survey_page'))
     
     return render_template('rate_responses.html', survey=survey, llm_responses=llm_responses)
 

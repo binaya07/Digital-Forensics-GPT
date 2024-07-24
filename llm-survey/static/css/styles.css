@@ -8,3 +8,13 @@ body {
     padding: 30px;
     margin-top: 50px;
 }
+
+.table-responsive {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.table {
+    width: auto;
+    max-width: none;
+}

@@ -14,11 +14,22 @@ app.secret_key = 'temp'
 db_name = "forensicllm.db"
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///" + db_name
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = True
-
-ADMIN_PASSWORD = "pft5151oklahoma"  # Replace with a secure password
-
 # creating an SQLAlchemy instance
 db = SQLAlchemy(app)
+
+# Make sessions non-permanent by default
+@app.before_request
+def make_session_temporary():
+    session.permanent = False
+
+# Use HTTPS only (recommended for production)
+app.config['SESSION_COOKIE_SECURE'] = True
+# Prevent the cookie from being accessed through client side script
+app.config['SESSION_COOKIE_HTTPONLY'] = True
+# Set SameSite flag
+app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
+
+ADMIN_PASSWORD = "pft5151oklahoma"  # Replace with a secure password
 
 # models
 class User(db.Model):
@@ -125,24 +136,44 @@ def create_or_update_user():
         data = request.form
         
         gender_input = data['gender'].strip()
-        if gender_input == 'Prefer to self-describe':
+        if gender_input == 'self-describe':
             gender_input = data.get('gender_self_describe', '').strip()
 
-        new_user = User(
-            race = data['race'].strip(),
-            gender = gender_input,
-            age = data['age'].strip(),
-            education = data['education'].strip(),
-            employment_category = data['employment_category'].strip(),
-            occupation = data['occupation'].strip(),
-            df_experience_time = data['df_experience_time'].strip(),               
-            llm_familiarity=data['llm_familiarity'].strip(),
-            use_llm_in_work=data['use_llm_in_work'].strip()
-        )
-        db.session.add(new_user)
-        db.session.commit()
-        user_id = new_user.id
+        # Check for existing user session
+        user_id = session.get('user_id')
+        if user_id:
+            # Update existing user
+            user = User.query.get(user_id)
+            if user:
+                user.race = data['race'].strip()
+                user.gender = gender_input
+                user.age = data['age'].strip()
+                user.education = data['education'].strip()
+                user.employment_category = data['employment_category'].strip()
+                user.occupation = data['occupation'].strip()
+                user.df_experience_time = data['df_experience_time'].strip()
+                user.llm_familiarity = data['llm_familiarity'].strip()
+                user.use_llm_in_work = data['use_llm_in_work'].strip()
+            else:
+                # flash("User not found. Creating a new user.", "warning")
+                user_id = None
+        if not user_id:
+            new_user = User(
+                race = data['race'].strip(),
+                gender = gender_input,
+                age = data['age'].strip(),
+                education = data['education'].strip(),
+                employment_category = data['employment_category'].strip(),
+                occupation = data['occupation'].strip(),
+                df_experience_time = data['df_experience_time'].strip(),               
+                llm_familiarity=data['llm_familiarity'].strip(),
+                use_llm_in_work=data['use_llm_in_work'].strip()
+            )
+            db.session.add(new_user)
+            db.session.flush()
+            user_id = new_user.id
         
+        db.session.commit()
         session['user_id'] = user_id
 
         return redirect(url_for('survey_page'))
@@ -233,10 +264,21 @@ def rate_responses(token):
     
     if not llm_responses:
         flash("No responses to rate. Please start a new survey.", "error")
-        return redirect(url_for('survey_page'))
+        return redirect(url_for('survey_choice'))
     
     user_prompt=session.get('user_prompt')
     return render_template('rate_responses.html', user_prompt=user_prompt, token=token, llm_responses=llm_responses)
+
+@app.route('/survey_choice', methods=['GET'])
+def survey_choice():
+    check_user_session()
+    return render_template('survey_choice.html')
+
+@app.route('/end_survey')
+def end_survey():
+    session.clear()  # This clears all session data, including user_id
+    flash("Thank you for participating in the survey!", "success")
+    return redirect(url_for('welcome'))
 
 # @app.route('/survey', methods=['GET', 'POST'])
 # def survey_page():

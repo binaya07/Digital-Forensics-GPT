@@ -1,5 +1,7 @@
 {% extends "base.html" %}
 
+{% block title %}Admin Panel{% endblock %}
+
 {% block content %}
 <h2 class="mb-4">Admin Panel</h2>
 <a href="{{ url_for('admin_logout') }}" class="btn btn-danger mb-3">Logout</a>
@@ -20,17 +22,4 @@
         </div>
     </div>
 {% endif %}
-{% endblock %}
-
-{% block extra_css %}
-<style>
-    .table-responsive {
-        max-height: 500px;
-        overflow-y: auto;
-    }
-    .table {
-        width: auto;
-        max-width: none;
-    }
-</style>
 {% endblock %}

@@ -1,3 +1,14 @@
 Flask
 SQLAlchemy
 Flask-SQLAlchemy
+
+# For LLM
+langchain-community
+langchain-core
+langchain-chroma
+langchain-huggingface
+transformers
+peft
+sentence-transformers
+ipywidgets
+bitsandbytes

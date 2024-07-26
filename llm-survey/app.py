@@ -5,6 +5,8 @@ import random
 import secrets
 import pandas as pd
 
+from run_pipeline import get_model_responses
+
 # app setup
 app = Flask(__name__)
 app.debug = True
@@ -64,15 +66,6 @@ class LLMResponse(db.Model):
     usefulness = db.Column(db.String, nullable=False)
     relevance = db.Column(db.Text, nullable=False)
     correctness = db.Column(db.String, nullable=False)
-
-def mock_llm_response(prompt):
-    """Mock function to simulate LLM responses"""
-    responses = [
-        f"This is the first model's response to: {prompt}",
-        f"Here's what the second model thinks about: {prompt}",
-        f"The third model's take on: {prompt}"
-    ]
-    return responses
 
 def generate_unique_token():
     while True:
@@ -189,13 +182,17 @@ def survey_page():
         scenario = "Open question"  # You can modify this if needed
         
         # Get LLM responses
-        llm_responses = mock_llm_response(user_prompt)
-        # Shuffle responses
-        random.shuffle(llm_responses)
+        llm_responses = get_model_responses(user_prompt)
+
+        print(llm_responses)
+
+        model_response_pairs = list(llm_responses.items())
+        random.shuffle(model_response_pairs)
+
         # Store necessary information in session
         session['user_prompt'] = user_prompt
         session['scenario'] = scenario
-        session['llm_responses'] = llm_responses
+        session['model_response_pairs'] = model_response_pairs
         
         # Generate a unique token for this survey
         token = generate_unique_token()
@@ -230,15 +227,15 @@ def rate_responses(token):
             db.session.flush()  # This assigns an ID to new_survey without committing
             
             # Process ratings and save LLMResponses to database
-            for i, response in enumerate(session.get('llm_responses', [])):
+            for i, model_response_pair in enumerate(session.get('model_response_pairs', [])):
                 usefulness = request.form[f'usefulness_{i}']
                 correctness = request.form[f'correctness_{i}']
                 relevance = request.form[f'relevance_{i}']
                 
                 llm_response = LLMResponse(
                     survey_id=new_survey.id,
-                    llm_response=response,
-                    llm_type='RAFT',
+                    llm_response=model_response_pair[1],
+                    llm_type=model_response_pair[0],
                     usefulness=usefulness,
                     relevance=relevance,
                     correctness=correctness
@@ -250,7 +247,7 @@ def rate_responses(token):
             # Clear session data
             session.pop('user_prompt', None)
             session.pop('scenario', None)
-            session.pop('llm_responses', None)
+            session.pop('model_response_pairs', None)
             session.pop('survey_token', None)
             
             flash("Thank you for your ratings!", "success")
@@ -261,14 +258,14 @@ def rate_responses(token):
             flash(f"An error occurred: {str(e)}", "error")
             return redirect(url_for('survey_page'))
     
-    llm_responses = session.get('llm_responses')
+    model_response_pairs = session.get('model_response_pairs')
     
-    if not llm_responses:
+    if not model_response_pairs:
         flash("No responses to rate. Please start a new prompt.", "error")
         return redirect(url_for('survey_page'))
     
     user_prompt=session.get('user_prompt')
-    return render_template('rate_responses.html', user_prompt=user_prompt, token=token, llm_responses=llm_responses)
+    return render_template('rate_responses.html', user_prompt=user_prompt, token=token, model_response_pairs=model_response_pairs)
 
 @app.route('/survey_choice', methods=['GET'])
 def survey_choice():

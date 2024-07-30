@@ -66,6 +66,9 @@ class LLMResponse(db.Model):
     usefulness = db.Column(db.String, nullable=False)
     relevance = db.Column(db.Text, nullable=False)
     correctness = db.Column(db.String, nullable=False)
+    citation = db.Column(db.String, nullable=False)
+    improved_understanding = db.Column(db.String, nullable=False)
+    additional_remarks = db.Column(db.Text, nullable=False)
 
 def generate_unique_token():
     while True:
@@ -123,8 +126,21 @@ def create_or_update_user():
         data = request.form
         
         gender_input = data['gender'].strip()
-        if gender_input == 'self-describe':
+        race_input = data['race'].strip()
+        employment_category_input = data['employment_category'].strip()
+        occupation_input = data['occupation'].strip()
+
+        if gender_input == 'Self-describe':
             gender_input = data.get('gender_self_describe', '').strip()
+        
+        if race_input == 'Other':
+            race_input = data.get('race_other', '').strip()
+        
+        if employment_category_input == 'Other':
+            employment_category_input = data.get('employment_category_other', '').strip()
+        
+        if occupation_input == 'Other':
+            occupation_input = data.get('occupation_other', '').strip()
 
         # Check for existing user session
         user_id = session.get('user_id')
@@ -132,12 +148,12 @@ def create_or_update_user():
             # Update existing user
             user = User.query.get(user_id)
             if user:
-                user.race = data['race'].strip()
+                user.race = race_input
                 user.gender = gender_input
                 user.age = data['age'].strip()
                 user.education = data['education'].strip()
-                user.employment_category = data['employment_category'].strip()
-                user.occupation = data['occupation'].strip()
+                user.employment_category = employment_category_input
+                user.occupation = occupation_input
                 user.df_experience_time = data['df_experience_time'].strip()
                 user.llm_familiarity = data['llm_familiarity'].strip()
                 user.use_llm_in_work = data['use_llm_in_work'].strip()
@@ -146,12 +162,12 @@ def create_or_update_user():
                 user_id = None
         if not user_id:
             new_user = User(
-                race = data['race'].strip(),
+                race = race_input,
                 gender = gender_input,
                 age = data['age'].strip(),
                 education = data['education'].strip(),
-                employment_category = data['employment_category'].strip(),
-                occupation = data['occupation'].strip(),
+                employment_category = employment_category_input,
+                occupation = occupation_input,
                 df_experience_time = data['df_experience_time'].strip(),               
                 llm_familiarity=data['llm_familiarity'].strip(),
                 use_llm_in_work=data['use_llm_in_work'].strip()
@@ -234,6 +250,9 @@ def rate_responses(token):
                 usefulness = request.form[f'usefulness_{i}']
                 correctness = request.form[f'correctness_{i}']
                 relevance = request.form[f'relevance_{i}']
+                citation = request.form[f'citation_{i}']
+                improved_understanding = request.form[f'improved_understanding_{i}']
+                additional_remarks = request.form[f'additional_remarks_{i}']
                 
                 llm_response = LLMResponse(
                     survey_id=new_survey.id,
@@ -241,7 +260,10 @@ def rate_responses(token):
                     llm_type=model_response_pair[0],
                     usefulness=usefulness,
                     relevance=relevance,
-                    correctness=correctness
+                    correctness=correctness,
+                    citation=citation,
+                    improved_understanding=improved_understanding,
+                    additional_remarks=additional_remarks
                 )
                 db.session.add(llm_response)
             

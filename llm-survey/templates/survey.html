@@ -5,6 +5,24 @@
     <h2 class="mb-4">ForensicLLM</h2>
     <form id="surveyForm" method="POST">
         <div class="mb-3">
+            <div class="card mb-3 text-secondary">
+                <div class="card-body">
+                    <h5 class="card-title">Instructions:</h5>
+                    <ol>
+                        <li>Be specific in your questions. If possible, include details such as:
+                            <ul>
+                                <li>Operating System (OS) and version</li>
+                                <li>Device type and model</li>
+                                <li>Case type (e.g., data recovery, malware analysis, network forensics)</li>
+                                <li>Any other relevant technical specifications</li>
+                            </ul>
+                        </li>
+                        <li>Your prompt will be processed by three different LLM configurations.</li>
+                        <li>You will be presented with three responses - one from each model configuration. These will be shown in a random order.</li>
+                        <li>Your task is to evaluate each of the three responses independently.</li>
+                    </ol>
+                </div>
+            </div>
             <label for="user_prompt" class="form-label">Enter your prompt for the LLM models:</label>
             <textarea class="form-control" id="user_prompt" name="user_prompt" rows="3" required></textarea>
         </div>

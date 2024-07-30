@@ -48,6 +48,36 @@
                             {% endfor %}
                         </div>
                     </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">4. The <b>citation</b> provided (if present) in the above response was <b>correct</b>.</label>
+                        <div>
+                            {% for value in ["Strongly Disagree", "Disagree", "Neutral", "Agree", "Strongly Agree"] %}
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="citation_{{ i }}" id="citation_{{ i }}_{{ loop.index }}" value="{{ value }}" required>
+                                    <label class="form-check-label" for="citation_{{ i }}_{{ loop.index }}">{{ value }}</label>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">5. The above response <b>improved my understanding of digital forensics artifacts, tools, or processes</b>.</label>
+                        <div>
+                            {% for value in ["Strongly Disagree", "Disagree", "Neutral", "Agree", "Strongly Agree"] %}
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="improved_understanding_{{ i }}" id="improved_understanding_{{ i }}_{{ loop.index }}" value="{{ value }}" required>
+                                    <label class="form-check-label" for="improved_understanding_{{ i }}_{{ loop.index }}">{{ value }}</label>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="additional_remarks_{{ i }}" class="form-label">Additional remarks (optional):</label>
+                        <textarea class="form-control" id="additional_remarks_{{ i }}" name="additional_remarks_{{ i }}" rows="3"></textarea>
+                    </div> 
+
                 </div>
             </div>
         {% endfor %}

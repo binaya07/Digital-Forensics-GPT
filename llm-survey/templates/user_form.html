@@ -19,6 +19,10 @@
                 <option value="Other">Other</option>
             </select>
         </div>
+        <div class="mb-3" id="race-other" style="display: none;">
+            <label for="race-other-input" class="form-label">Please specify your race:</label>
+            <input type="text" class="form-control" id="race-other-input" name="race_other">
+        </div>
 
         <div class="mb-3">
             <label for="gender" class="form-label">Gender</label>
@@ -28,7 +32,7 @@
                 <option value="Female">Female</option>
                 <option value="Nonbinary">Non-binary</option>
                 <option value="Prefer not to disclose">Prefer not to disclose</option>
-                <option value="self-describe">Prefer to self-describe</option>
+                <option value="Self-describe">Prefer to self-describe</option>
             </select>
         </div>
         <div class="mb-3" id="gender-self-describe" style="display: none;">
@@ -62,7 +66,7 @@
 
         <div class="mb-3">
             <label for="employment_category" class="form-label">Employment Category</label>
-            <select class="form-select" name="employment_category" id="employment_category" required>
+            <select class="form-select" name="employment_category" id="employment-category" required>
                 <option value="" selected disabled>Select your employment category</option>
                 <option value="Federal government employee">Federal government employee</option>
                 <option value="State government employee">State government employee</option>
@@ -72,6 +76,10 @@
                 <option value="Contractor">Contractor</option>
                 <option value="Other">Other</option>
             </select>
+        </div>
+        <div class="mb-3" id="employment-category-other" style="display: none;">
+            <label for="employment-category-other-input" class="form-label">Please specify your employment category:</label>
+            <input type="text" class="form-control" id="employment-category-other-input" name="employment_category_other">
         </div>
 
         <div class="mb-3">
@@ -85,11 +93,16 @@
                 <option value="Other">Other</option>
             </select>
         </div>
+        <div class="mb-3" id="occupation-other" style="display: none;">
+            <label for="occupation-other-input" class="form-label">Please specify your occupation:</label>
+            <input type="text" class="form-control" id="occupation-other-input" name="occupation_other">
+        </div>
 
         <div class="mb-3">
             <label for="df_experience_time" class="form-label">Time of experience working on DF cases</label>
             <select class="form-select" name="df_experience_time" id="df_experience_time" required>
                 <option value="" selected disabled>Select your experience time</option>
+                <option value="No experience">No experience</option>
                 <option value="Less than one year">Less than one year</option>
                 <option value="1–2 years">1–2 years</option>
                 <option value="3–4 years">3–4 years</option>
@@ -102,9 +115,11 @@
             <label for="llm_familiarity" class="form-label">LLM Familiarity</label>
             <select class="form-select" name="llm_familiarity" id="llm_familiarity" required>
                 <option value="" selected disabled>Select your LLM familiarity</option>
-                <option value="Not familiar">Not familiar</option>
+                <option value="Not at all familiar">Not at all familiar</option>
+                <option value="Slightly familiar">Slightly familiar</option>
                 <option value="Somewhat familiar">Somewhat familiar</option>
-                <option value="Very familiar">Very familiar</option>
+                <option value="Moderately familiar">Moderately familiar</option>
+                <option value="Extremely familiar">Extremely familiar</option>
             </select>
         </div>
         
@@ -125,13 +140,25 @@
     </form>
 
     <script>
+        // Add event listeners for new "Other" options
         document.getElementById('gender').addEventListener('change', function() {
             var selfDescribeDiv = document.getElementById('gender-self-describe');
-            if (this.value === 'self-describe') {
+            if (this.value === 'Self-describe') {
                 selfDescribeDiv.style.display = 'block';
             } else {
                 selfDescribeDiv.style.display = 'none';
             }
+        });
+
+        ['race', 'employment-category', 'occupation'].forEach(function(field) {
+            document.getElementById(field).addEventListener('change', function() {
+                var otherDiv = document.getElementById(field + '-other');
+                if (this.value === 'Other') {
+                    otherDiv.style.display = 'block';
+                } else {
+                    otherDiv.style.display = 'none';
+                }
+            });
         });
     </script>
 {% endblock %}

@@ -23,3 +23,20 @@
     </div>
 {% endif %}
 {% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const cells = document.querySelectorAll('.table td, .table th');
+        cells.forEach(cell => {
+            if (cell.offsetWidth < cell.scrollWidth) {
+                cell.classList.add('expandable-cell');
+                const fullContent = document.createElement('div');
+                fullContent.className = 'full-content';
+                fullContent.textContent = cell.textContent;
+                cell.appendChild(fullContent);
+            }
+        });
+    });
+</script>
+{% endblock %}

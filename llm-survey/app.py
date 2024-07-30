@@ -1,4 +1,4 @@
-from flask import Flask, flash, redirect, render_template, request, url_for, session
+from flask import Flask, flash, jsonify, redirect, render_template, request, url_for, session
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import text
 import random
@@ -198,8 +198,11 @@ def survey_page():
         token = generate_unique_token()
         session['survey_token'] = token
         
-        return redirect(url_for('rate_responses', token=token))
-    
+        if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+            return jsonify({'redirect': url_for('rate_responses', token=token)})
+        else:
+            return redirect(url_for('rate_responses', token=token))
+        
     return render_template('survey.html')
 
 @app.route('/rate_responses/<token>', methods=['GET', 'POST'])

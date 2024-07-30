@@ -6,6 +6,7 @@ pip install -r requirements.txt
 # Run huggingface-cli login and use hugginface token
 
 # Move the llm model checkpoints
+# Configure cuda if required
 
 # Secure the app - adding tls/ssl and expose to public
 # Test thoroughly

@@ -12,9 +12,41 @@ body {
 .table-responsive {
     max-height: 500px;
     overflow-y: auto;
+    overflow-x: auto;
 }
 
 .table {
     width: auto;
     max-width: none;
+}
+
+.table td, .table th {
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.table td:hover, .table th:hover {
+    white-space: normal;
+    word-wrap: break-word;
+}
+.expandable-cell {
+    position: relative;
+    cursor: pointer;
+}
+.expandable-cell .full-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    padding: 10px;
+    z-index: 1000;
+    max-width: 500px;
+    word-wrap: break-word;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.expandable-cell:hover .full-content {
+    display: block;
 }

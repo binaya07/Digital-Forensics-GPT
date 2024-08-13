@@ -2,37 +2,23 @@
 {% block title %}ForensicLLM Survey{% endblock %}
 
 {% block content %}
-    <h2 class="mb-4">ForensicLLM</h2>
+    <h2 class="mb-4">Scenario {{ scenario_num }} - {{title}}</h2>
+    <div class="card mb-4">
+        <pre class="scenario-text">{{ description }}</pre>    
+    </div>
     <form id="surveyForm" method="POST">
         <div class="mb-3">
-            <div class="card mb-3 text-secondary">
-                <div class="card-body">
-                    <h5 class="card-title">Instructions:</h5>
-                    <ol>
-                        <li>Be specific in your questions. If possible, include details such as:
-                            <ul>
-                                <li>Operating System (OS) and version</li>
-                                <li>Device type and model</li>
-                                <li>Case type (e.g., data recovery, malware analysis, network forensics)</li>
-                                <li>Any other relevant technical specifications</li>
-                            </ul>
-                        </li>
-                        <li>Your prompt will be processed by three different LLM configurations.</li>
-                        <li>You will be presented with three responses - one from each model configuration. These will be shown in a random order.</li>
-                        <li>Your task is to evaluate each of the three responses independently.</li>
-                    </ol>
-                </div>
-            </div>
-            <label for="user_prompt" class="form-label">Enter your prompt for the LLM models:</label>
+            <label for="user_prompt" class="form-label">Enter your prompt for the LLM:</label>
+            <p class="text-secondary small">Prompt count - {{prompt_num}} / 5</p>
             <textarea class="form-control" id="user_prompt" name="user_prompt" rows="3" required></textarea>
         </div>
         <button type="submit" id="submitBtn" class="btn btn-primary">Submit</button>
     </form>
     <div id="loadingIndicator" class="mt-3" style="display: none;">
-        <div class="spinner-border text-primary" role="status">
+        <div class="spinner-border text-primary small" role="status">
             <span class="visually-hidden">Loading...</span>
         </div>
-        <span class="ms-2">Processing your request. This may take up to a minute...</span>
+        <span class="ms-2 text-secondary small">Processing your request. This may take up to a minute...</span>
     </div>
 {% endblock %}
 
@@ -48,7 +34,7 @@ document.addEventListener('DOMContentLoaded', function() {
         submitBtn.disabled = true;
         loadingIndicator.style.display = 'block';
 
-        fetch('{{ url_for("survey_page") }}', {
+        fetch('{{ url_for("prompt") }}', {
             method: 'POST',
             body: new FormData(form),
             headers: {
@@ -58,6 +44,8 @@ document.addEventListener('DOMContentLoaded', function() {
         .then(response => response.json())
         .then(data => {
             if (data.redirect) {
+                submitBtn.disabled = false;
+                loadingIndicator.style.display = 'none';
                 window.location.href = data.redirect;
             }
         })

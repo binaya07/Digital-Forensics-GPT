@@ -3,11 +3,39 @@
 {% block title %}ForensicLLM Survey{% endblock %}
 
 {% block content %}
-    <h4 class="mb-4 text-center">Complete this quick survey to unlock the exciting content ahead!</h4>
+    <h2 class="mb-4 text-center">Pre-Questionnaire</h2>
     <form id="userForm" action="{{ url_for('create_or_update_user') }}" method="POST">
 
         <div class="mb-3">
-            <label for="race" class="form-label">Race</label>
+            <label for="country" class="form-label text-secondary">Country</label>
+            <select class="form-select" name="country" id="country" required>
+                <option value="" selected disabled>Select your country</option>
+                {% for country in countries %}
+                    <option value="{{ country }}">{{ country }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3" id="country-other" style="display: none;">
+            <label for="country-other-input" class="form-label text-secondary">Please specify your country:</label>
+            <input type="text" class="form-control" id="country-other-input" name="country_other">
+        </div>
+        
+        <div class="mb-3">
+            <label for="language" class="form-label text-secondary">Primary Language</label>
+            <select class="form-select" name="language" id="language" required>
+                <option value="" selected disabled>Select your primary language</option>
+                {% for language in languages %}
+                    <option value="{{ language }}">{{ language }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3" id="language-other" style="display: none;">
+            <label for="language-other-input" class="form-label text-secondary">Please specify your primary language:</label>
+            <input type="text" class="form-control" id="language-other-input" name="language_other">
+        </div>
+
+        <div class="mb-3">
+            <label for="race" class="form-label text-secondary">Race</label>
             <select class="form-select" name="race" id="race" required>
                 <option value="" selected disabled>Select your race</option>
                 <option value="White">White</option>
@@ -20,12 +48,12 @@
             </select>
         </div>
         <div class="mb-3" id="race-other" style="display: none;">
-            <label for="race-other-input" class="form-label">Please specify your race:</label>
+            <label for="race-other-input" class="form-label text-secondary">Please specify your race:</label>
             <input type="text" class="form-control" id="race-other-input" name="race_other">
         </div>
 
         <div class="mb-3">
-            <label for="gender" class="form-label">Gender</label>
+            <label for="gender" class="form-label text-secondary">Gender</label>
             <select class="form-select" name="gender" id="gender" required>
                 <option value="" selected disabled>Select your gender</option>
                 <option value="Male">Male</option>
@@ -36,12 +64,12 @@
             </select>
         </div>
         <div class="mb-3" id="gender-self-describe" style="display: none;">
-            <label for="gender-self-describe-input" class="form-label">Please describe your gender:</label>
+            <label for="gender-self-describe-input" class="form-label text-secondary">Please describe your gender:</label>
             <input type="text" class="form-control" id="gender-self-describe-input" name="gender_self_describe">
         </div>
 
         <div class="mb-3">
-            <label for="age" class="form-label">Age</label>
+            <label for="age" class="form-label text-secondary">Age</label>
             <select class="form-select" name="age" id="age" required>
                 <option value="" selected disabled>Select your age</option>
                 {% for age in range(18, 91) %}
@@ -52,7 +80,7 @@
         </div>
 
         <div class="mb-3">
-            <label for="education" class="form-label">Level of Education</label>
+            <label for="education" class="form-label text-secondary">Level of Education</label>
             <select class="form-select" name="education" id="education" required>
                 <option value="" selected disabled>Select your education level</option>
                 <option value="High school diploma or equivalent">High school diploma or equivalent</option>
@@ -65,7 +93,7 @@
         </div>
 
         <div class="mb-3">
-            <label for="employment_category" class="form-label">Employment Category</label>
+            <label for="employment_category" class="form-label text-secondary">Employment Category</label>
             <select class="form-select" name="employment_category" id="employment-category" required>
                 <option value="" selected disabled>Select your employment category</option>
                 <option value="Federal government employee">Federal government employee</option>
@@ -78,12 +106,12 @@
             </select>
         </div>
         <div class="mb-3" id="employment-category-other" style="display: none;">
-            <label for="employment-category-other-input" class="form-label">Please specify your employment category:</label>
+            <label for="employment-category-other-input" class="form-label text-secondary">Please specify your employment category:</label>
             <input type="text" class="form-control" id="employment-category-other-input" name="employment_category_other">
         </div>
 
         <div class="mb-3">
-            <label for="occupation" class="form-label">Occupation</label>
+            <label for="occupation" class="form-label text-secondary">Occupation</label>
             <select class="form-select" name="occupation" id="occupation" required>
                 <option value="" selected disabled>Select your occupation</option>
                 <option value="Digital Forensic Examiner">Digital Forensic Examiner</option>
@@ -94,12 +122,12 @@
             </select>
         </div>
         <div class="mb-3" id="occupation-other" style="display: none;">
-            <label for="occupation-other-input" class="form-label">Please specify your occupation:</label>
+            <label for="occupation-other-input" class="form-label text-secondary">Please specify your occupation:</label>
             <input type="text" class="form-control" id="occupation-other-input" name="occupation_other">
         </div>
 
         <div class="mb-3">
-            <label for="df_experience_time" class="form-label">Time of experience working on DF cases</label>
+            <label for="df_experience_time" class="form-label text-secondary">Time of experience working on DF cases</label>
             <select class="form-select" name="df_experience_time" id="df_experience_time" required>
                 <option value="" selected disabled>Select your experience time</option>
                 <option value="No experience">No experience</option>
@@ -112,7 +140,7 @@
         </div>
 
         <div class="mb-3">
-            <label for="llm_familiarity" class="form-label">LLM Familiarity</label>
+            <label for="llm_familiarity" class="form-label text-secondary">LLM Familiarity</label>
             <select class="form-select" name="llm_familiarity" id="llm_familiarity" required>
                 <option value="" selected disabled>Select your LLM familiarity</option>
                 <option value="Not at all familiar">Not at all familiar</option>
@@ -124,7 +152,7 @@
         </div>
         
         <div class="mb-3">
-            <label for="use_llm_in_work" class="form-label">Use LLM in Work</label>
+            <label for="use_llm_in_work" class="form-label text-secondary">Use LLM in Work</label>
             <select class="form-select" name="use_llm_in_work" id="use_llm_in_work" required>
                 <option value="" selected disabled>Select how often you use LLM in work</option>
                 <option value="Never">Never</option>
@@ -150,7 +178,7 @@
             }
         });
 
-        ['race', 'employment-category', 'occupation'].forEach(function(field) {
+        ['race', 'employment-category', 'occupation', 'country', 'language'].forEach(function(field) {
             document.getElementById(field).addEventListener('change', function() {
                 var otherDiv = document.getElementById(field + '-other');
                 if (this.value === 'Other') {

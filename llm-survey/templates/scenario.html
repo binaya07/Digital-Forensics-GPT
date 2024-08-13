@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}ForensicLLM Survey - Scenario {{ number }}{% endblock %}
+{% block content %}
+    <h2 class="mb-4">Scenario {{ number }} - {{title}}</h2>
+    <div class="card mb-4">
+        
+        <pre class="scenario-text">{{ description }}</pre>
+        
+    </div>
+    <form method="POST">
+        <div class="mb-3">
+            <label for="similarity" class="form-label">How similar is this scenario to prior cases you have worked on?</label>
+            <div>
+                {% for value in ["Not Similar", "Slightly Similar", "Moderately Similar", "Very Similar", "Extremely Similar", "Not Applicable"] %}
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="similarity" id="similarity_{{ loop.index }}" value="{{ value }}" required>
+                        <label class="form-check-label" for="similarity_{{ loop.index }}">{{ value }}</label>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Next</button>
+    </form>
+{% endblock %}

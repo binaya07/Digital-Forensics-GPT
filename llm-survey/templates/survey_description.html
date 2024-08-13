@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}ForensicLLM Survey Description{% endblock %}
+{% block content %}
+    <h2 class="mb-4">ForensicLLM Survey Description</h2>
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title">What you'll be doing:</h5>
+            <ol>
+                <li>You will be presented with two digital forensics investigation scenarios.</li>
+                <li>For each scenario, you will ask 5 questions to ForensicLLM, one at a time.</li>
+                <li>And for each of those questions, you will receive 3 model responses.</li>
+                <li>You will then be asked to rate these responses in terms of their usefulness, relevance, correctness, etc.</li>
+            </ol>
+        </div>
+    </div>
+    <a href="{{ url_for('scenario') }}" class="btn btn-primary">Next</a>
+{% endblock %}

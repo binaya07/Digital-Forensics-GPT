@@ -74,7 +74,7 @@
                     </div>
 
                     <div class="mb-3">
-                        <label for="additional_remarks_{{ i }}" class="form-label">Additional remarks (optional):</label>
+                        <label for="additional_remarks_{{ i }}" class="form-label text-secondary">Additional remarks (optional):</label>
                         <textarea class="form-control" id="additional_remarks_{{ i }}" name="additional_remarks_{{ i }}" rows="3"></textarea>
                     </div> 
 
@@ -82,6 +82,6 @@
             </div>
         {% endfor %}
         
-        <button type="submit" class="btn btn-primary">Submit Ratings</button>
+        <button type="submit" id="submitButton" class="btn btn-primary">Submit Ratings</button>
     </form>
 {% endblock %}

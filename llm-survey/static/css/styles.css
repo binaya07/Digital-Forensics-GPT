@@ -50,3 +50,16 @@ body {
 .expandable-cell:hover .full-content {
     display: block;
 }
+
+.scenario-text {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    background-color: #f5f5f5;
+    padding: 15px;
+    border-radius: 5px;
+    max-width: inherit;
+    margin: 0 auto;
+}

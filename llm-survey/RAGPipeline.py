@@ -6,7 +6,7 @@ from peft import LoraConfig, PeftModel
 import torch
   
 class RAGPipeline:
-    def __init__(self, db_path: str = None, model_name: str = "meta-llama/Meta-Llama-3-8B-Instruct", peft_checkpoint:str = None, k: int = 10, show_logs = False):
+    def __init__(self, db_path: str = None, model_name: str = "meta-llama/Meta-Llama-3.1-8B-Instruct", peft_checkpoint:str = None, k: int = 10, show_logs = False):
         """
         Initializes the RAGPipeline class.
 
@@ -100,8 +100,8 @@ class RAGPipeline:
         
         print("Building context")
         
-        instruction = "You will be asked questions related to digital forensics investigation. Your answer should be concise and only address the question. "
-        instruction += "After providing your answer, append the following text at the end: This answer may include information from the following academic article:\nTitle:  TITLE\nAuthors: AUTHORS', where AUTHORS with the list of authors separated by commas, and TITLE with the title of the paper."
+        instruction = "You will be asked questions related to digital forensics investigation."
+        instruction += "After providing your answer, append the following text at the very end: This answer may include information from the following academic article:\nTitle:  TITLE\nAuthors: AUTHORS', where AUTHORS with the list of authors separated by commas, and TITLE with the title of the paper."
         # instruction += "Here is an example of the response."
         # instruction += "The findings contribute by providing a methodological framework for identifying and analyzing peeling chains in Bitcoin transactions, which are often used in mixing services for money laundering. This enhances the capabilities of digital forensic investigators to trace illicit financial flows and understand the behavior patterns associated with these activities, thus improving the effectiveness of cryptocurrency investigations (Gong et al., 2023). This answer may include information from the following academic article: Title: Analyzing the peeling chain patterns on the Bitcoin blockchain Authors:Y Gong, KP Chow, SM Yiu, HF Ting"
     

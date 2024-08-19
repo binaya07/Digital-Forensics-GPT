@@ -5,8 +5,8 @@ from RAGPipeline import RAGPipeline
 def get_model_responses(
     query: str,
     db_path: str = "vectorstore",
-    base_model_name: str = "meta-llama/Meta-Llama-3-8B-Instruct",
-    finetuned_model_checkpoint: str = "qlora-out-v4/checkpoint-1792",
+    base_model_name: str = "meta-llama/Meta-Llama-3.1-8B-Instruct",
+    finetuned_model_checkpoint: str = "qlora-out-v5/checkpoint-1792",
     k: int = 10,
     max_new_tokens: int = 1024,
     temperature: float = 0.6,
